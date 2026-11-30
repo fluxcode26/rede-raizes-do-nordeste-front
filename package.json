@@ -1,0 +1,19 @@
+{
+  "name": "rede-raizes-do-nordeste-front",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sistema Front-End Omnichannel da Rede Raízes do Nordeste",
+  "main": "src/js/app.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/suite.test.js"
+  },
+  "keywords": [
+    "front-end",
+    "multicanal",
+    "lgpd",
+    "mobile-first"
+  ],
+  "author": "Equipe de Engenharia Raízes do Nordeste",
+  "license": "MIT"
+}

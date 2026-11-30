@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rede Raízes do Nordeste | Plataforma Digital Multicanal</title>
+  
+  <!-- Tailwind CSS via CDN com configuração temática personalizada -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sertao: {
+              50: '#fdfbf7',
+              100: '#f7f1e6',
+              200: '#eddcc5',
+              300: '#e0c19b',
+              400: '#d1a06e',
+              500: '#c58449',
+              600: '#b76d3c',
+              700: '#995333',
+              800: '#7c432e',
+              900: '#643828',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="src/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="bg-stone-200 text-stone-800 antialiased min-h-screen font-sans selection:bg-amber-200 selection:text-amber-900">
+
+  <!-- ========================================== -->
+  <!-- BARRA SUPERIOR DE SELEÇÃO DE CANAL -->
+  <!-- ========================================== -->
+  <header class="bg-stone-900 text-white text-xs py-2 px-4 sticky top-0 z-40 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-600 text-white font-black px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Raízes do Nordeste</span>
+        <span class="text-stone-300 hidden sm:inline text-xs font-medium">Ecossistema Omnichannel (App • Totem • Web)</span>
+      </div>
+
+      <!-- Simulador de Canais: App / Totem / Web -->
+      <div class="flex items-center gap-1 bg-stone-800 p-1 rounded-xl border border-stone-700">
+        <span class="text-[10px] text-stone-400 uppercase font-bold px-1.5 hidden md:inline">Canal:</span>
+        <button data-canal="app" class="px-2.5 py-1 rounded-lg font-semibold active bg-amber-600 text-white transition-all text-xs flex items-center gap-1">
+          <span>📱</span> <span>App</span>
+        </button>
+        <button data-canal="totem" class="px-2.5 py-1 rounded-lg font-semibold text-stone-300 hover:text-white transition-all text-xs flex items-center gap-1">
+          <span>🖥️</span> <span>Totem</span>
+        </button>
+        <button data-canal="web" class="px-2.5 py-1 rounded-lg font-semibold text-stone-300 hover:text-white transition-all text-xs flex items-center gap-1">
+          <span>💻</span> <span>Web</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner explicativo dinâmico do canal ativo -->
+  <div id="canal-info-banner"></div>
+
+  <!-- ========================================== -->
+  <!-- CONTAINER PRINCIPAL DA APLICAÇÃO -->
+  <!-- ========================================== -->
+  <main id="app-container" class="max-w-md mx-auto bg-stone-50 min-h-screen shadow-2xl border-x border-stone-200 transition-all duration-300 pb-24">
+    
+    <!-- Topo da Marca, Autenticação & Unidade -->
+    <section class="bg-gradient-to-br from-amber-700 via-amber-800 to-amber-900 text-white p-4 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 bg-white/10 backdrop-blur rounded-2xl flex items-center justify-center text-2xl border border-white/20 shadow-inner">
+            🌾
+          </div>
+          <div>
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">Raízes do Nordeste</h1>
+            <p class="text-[11px] text-amber-200 font-medium">Tradição de Dona Francisca desde Recife</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Botão de Cadastro / Autenticação de Usuário (RF Obrigatório) -->
+          <button id="btn-abrir-auth-header" class="px-3 py-2 bg-white/15 hover:bg-white/25 rounded-2xl transition border border-white/20 active:scale-95 text-xs font-bold flex items-center gap-1.5" aria-label="Conta do Usuário">
+            <span>👤</span>
+            <span id="label-usuario-header">Entrar</span>
+          </button>
+
+          <!-- Botão do Carrinho Header -->
+          <button id="btn-abrir-carrinho-header" class="relative p-2.5 bg-white/15 hover:bg-white/25 rounded-2xl transition border border-white/20 active:scale-95" aria-label="Abrir Pedido">
+            <span class="text-xl">🛒</span>
+            <span class="badge-carrinho-qtd hidden absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-amber-900 shadow">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seletor de Unidades (Estudo de Caso: regras por filial) -->
+      <div class="mt-3.5 bg-black/20 p-2.5 rounded-xl border border-white/10">
+        <label for="select-unidade" class="block text-[10px] uppercase font-bold tracking-wider text-amber-200 mb-1 flex items-center justify-between">
+          <span>Unidade Selecionada:</span>
+          <span class="text-[9px] text-white/80 lowercase">Cardápio dinâmico por filial</span>
+        </label>
+        <select id="select-unidade" class="w-full bg-white text-stone-900 text-xs font-semibold py-2 px-3 rounded-lg shadow-sm border-0 focus:ring-2 focus:ring-amber-400 outline-none">
+          <!-- Inserido dinamicamente via app.js -->
+        </select>
+        <div id="info-unidade-detalhe"></div>
+      </div>
+    </section>
+
+    <!-- Barra de Navegação de Abas -->
+    <nav class="bg-white border-b border-stone-200 sticky top-10 z-30 flex text-[11px] sm:text-xs font-bold shadow-sm overflow-x-auto scrollbar-none">
+      <button data-aba="cardapio" class="nav-aba-btn flex-1 py-3 px-2 text-center border-b-2 border-amber-700 text-amber-800 transition flex items-center justify-center gap-1 whitespace-nowrap">
+        <span>🥣</span> <span>Cardápio</span>
+      </button>
+      <button data-aba="fidelidade" class="nav-aba-btn flex-1 py-3 px-2 text-center text-stone-500 hover:text-stone-800 transition flex items-center justify-center gap-1 whitespace-nowrap">
+        <span>⭐</span> <span>Fidelidade & Promoções</span>
+      </button>
+      <button data-aba="status" class="nav-aba-btn flex-1 py-3 px-2 text-center text-stone-500 hover:text-stone-800 transition flex items-center justify-center gap-1 whitespace-nowrap">
+        <span>⏱️</span> <span>Status Pedido</span>
+      </button>
+      <button data-aba="operacao" class="nav-aba-btn flex-1 py-3 px-2 text-center text-stone-500 hover:text-stone-800 transition flex items-center justify-center gap-1 whitespace-nowrap">
+        <span>👨‍🍳</span> <span>Cozinha / Gestão</span>
+      </button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- ABA 1: CARDÁPIO DINÂMICO & PROMOÇÕES -->
+    <!-- ========================================== -->
+    <div id="secao-cardapio" class="p-4 space-y-4">
+
+      <!-- Banner de Promoções e Campanhas Ativas (RF Obrigatório) -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-amber-900 flex items-center gap-1">
+            <span>🔥</span> <span>Promoções e Campanhas Ativas</span>
+          </h2>
+          <span class="text-[10px] text-stone-500 font-medium">Toque para ativar</span>
+        </div>
+        <div id="container-campanhas-topo" class="flex gap-2.5 overflow-x-auto pb-1 scrollbar-none">
+          <!-- Inserido dinamicamente via app.js -->
+        </div>
+      </div>
+      
+      <!-- Campo de Busca -->
+      <div class="relative">
+        <input 
+          type="text" 
+          id="input-busca" 
+          placeholder="Buscar cuscuz, tapioca, bolo de macaxeira, café..." 
+          class="w-full text-xs pl-9 pr-4 py-2.5 bg-white border border-stone-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-600 focus:border-transparent"
+        />
+        <span class="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
+      </div>
+
+      <!-- Filtro de Categorias Horizontal -->
+      <div id="container-categorias" class="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <!-- Inserido dinamicamente via app.js -->
+      </div>
+
+      <!-- Grid de Produtos Dinâmicos -->
+      <div id="grid-produtos">
+        <!-- Inserido dinamicamente via app.js -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 2: RAÍZES CLUBE (FIDELIDADE, CAMPANHAS & LGPD) -->
+    <!-- ========================================== -->
+    <div id="secao-fidelidade" class="p-4 space-y-4 hidden">
+      <div class="bg-gradient-to-r from-amber-700 to-amber-900 text-white p-5 rounded-2xl shadow-md">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs uppercase font-bold text-amber-200">Programa de Fidelização</span>
+            <h3 class="text-xl font-black">Raízes Clube</h3>
+            <p id="fidelidade-info-cliente" class="text-xs text-amber-100 mt-0.5">Faça login ou cadastre-se para acumular pontos</p>
+          </div>
+          <div class="text-right bg-white/10 backdrop-blur px-3 py-2 rounded-xl border border-white/20">
+            <span class="text-[10px] text-amber-200 block">Saldo Acumulado</span>
+            <span id="saldo-pontos-fidelidade" class="text-xl font-black text-amber-300">0 pts</span>
+          </div>
+        </div>
+        <div class="mt-3 pt-2 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-100/90">
+          <span>R$ 1,00 = 1 ponto • Descontos progressivos por frequência</span>
+          <button id="btn-trocar-conta-clube" class="underline font-bold text-amber-200 hover:text-white text-[11px]">Gerenciar Conta / Login</button>
+        </div>
+      </div>
+
+      <!-- Recompensas do Sistema de Fidelização -->
+      <div>
+        <h4 class="font-bold text-stone-800 text-sm mb-2 flex items-center justify-between">
+          <span>🎁 Recompensas por Pontos (Sistema de Fidelização)</span>
+          <span class="text-[11px] text-amber-800 font-semibold">Resgate Imediato</span>
+        </h4>
+        <div id="lista-recompensas-fidelidade" class="space-y-2">
+          <!-- Inserido dinamicamente via app.js -->
+        </div>
+      </div>
+
+      <!-- Campanhas Segmentadas (Estudo de Caso: frequência, idade e perfil) -->
+      <div>
+        <h4 class="font-bold text-stone-800 text-sm mb-2 flex items-center justify-between">
+          <span>📢 Campanhas e Promoções Segmentadas</span>
+          <span class="text-[11px] text-emerald-800 font-semibold">Perfil & Sazonalidade</span>
+        </h4>
+        <div id="lista-campanhas-detalhe" class="space-y-2">
+          <!-- Inserido dinamicamente via app.js -->
+        </div>
+      </div>
+
+      <!-- Transparência LGPD no Programa de Fidelidade -->
+      <div class="bg-stone-100 p-4 rounded-2xl border border-stone-200 text-xs text-stone-600 space-y-2">
+        <div class="flex items-center gap-2 text-stone-900 font-bold">
+          <span>🔒</span> <span>Privacidade, Anonimização e LGPD (Lei nº 13.709/2018)</span>
+        </div>
+        <p>
+          O uso de fatores como frequência de consumo, idade e perfil gastronômico para campanhas segmentadas ocorre <strong>exclusivamente mediante consentimento explícito</strong>. Você pode revogar o consentimento ou anonimizar seus dados a qualquer momento.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="btn-abrir-central-lgpd" class="text-amber-800 font-semibold underline hover:text-amber-900 text-xs">
+            Gerenciar Consentimentos LGPD ➔
+          </button>
+          <button id="btn-anonimizar-dados" class="text-red-700 font-semibold underline hover:text-red-900 text-xs">
+            Solicitar Anonimização / Exclusão do Titular
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 3: STATUS DO PEDIDO (TEMPO REAL) -->
+    <!-- ========================================== -->
+    <div id="secao-status-pedido" class="p-4 hidden">
+      <!-- Inserido dinamicamente via app.js -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ABA 4: OPERAÇÃO INTERNA (COZINHA KDS, ATENDENTE E GERENTE) -->
+    <!-- ========================================== -->
+    <div id="secao-operacao-loja" class="p-4 space-y-4 hidden">
+      <!-- Inserido dinamicamente via app.js -->
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- BARRA FLUTUANTE DE CHECKOUT (MOBILE FIRST) -->
+  <!-- ========================================== -->
+  <div id="btn-abrir-checkout-flutuante" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-md">
+    <button class="w-full bg-amber-700 hover:bg-amber-800 active:scale-[0.98] text-white p-3.5 rounded-2xl shadow-2xl flex items-center justify-between font-bold text-sm transition-all border border-amber-600">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🛒</span>
+        <span id="checkout-flutuante-valor">0 itens | R$ 0,00</span>
+      </div>
+      <span class="bg-white/20 px-3 py-1 rounded-xl text-xs uppercase tracking-wider font-extrabold">Ver Pedido ➔</span>
+    </button>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- GAVETA LATERAL DO CARRINHO (DRAWER) -->
+  <!-- ========================================== -->
+  <div id="overlay-gaveta-carrinho" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  
+  <aside id="gaveta-carrinho" class="fixed top-0 right-0 h-full w-full max-w-md bg-stone-50 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Topo da Gaveta -->
+    <div class="p-4 bg-white border-b border-stone-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🧺</span>
+        <h3 class="font-extrabold text-stone-900 text-base">Seu Pedido</h3>
+      </div>
+      <button id="btn-fechar-gaveta-carrinho" class="text-stone-400 hover:text-stone-800 text-2xl font-bold p-1">&times;</button>
+    </div>
+
+    <!-- Lista de Itens -->
+    <div id="itens-carrinho-lista" class="flex-1 overflow-y-auto p-4 space-y-2.5">
+      <!-- Inserido dinamicamente via app.js -->
+    </div>
+
+    <!-- Rodapé da Gaveta com Totais e Botão -->
+    <div class="p-4 bg-white border-t border-stone-200 space-y-3">
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-stone-500">
+          <span>Subtotal:</span>
+          <span id="carrinho-subtotal">R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-emerald-700 font-semibold">
+          <span>Desconto (Fidelidade / Promoção):</span>
+          <span id="carrinho-desconto">- R$ 0,00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-stone-100">
+          <span>Total:</span>
+          <span id="carrinho-total" class="text-amber-900">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button id="btn-prosseguir-pagamento" class="w-full py-3.5 bg-amber-700 hover:bg-amber-800 text-white font-extrabold rounded-xl text-sm shadow-md transition active:scale-[0.99] flex items-center justify-center gap-2">
+        <span>Avançar para Pagamento</span>
+        <span>➔</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- MODAIS DINÂMICOS -->
+  <!-- ========================================== -->
+  <div id="modal-auth-container"></div>
+  <div id="modal-produto-container"></div>
+  <div id="modal-checkout-pagamento"></div>
+  <div id="modal-lgpd-container"></div>
+
+  <!-- ========================================== -->
+  <!-- BANNER DE CONSENTIMENTO LGPD (FIXO NO RODAPÉ) -->
+  <!-- ========================================== -->
+  <aside id="banner-lgpd" class="fixed bottom-0 inset-x-0 z-40 bg-stone-900 text-white p-4 shadow-2xl border-t border-stone-700">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex items-start gap-2.5">
+        <span class="text-2xl">🍪</span>
+        <p class="text-stone-300 leading-relaxed">
+          Nós respeitamos sua privacidade! Utilizamos dados estritamente necessários para processar seu pedido e personalizar sua experiência na Rede Raízes do Nordeste, em conformidade com a <strong>LGPD (Lei nº 13.709/2018)</strong>.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 w-full md:w-auto">
+        <button id="btn-lgpd-personalizar" class="flex-1 md:flex-initial px-3 py-2 border border-stone-600 hover:bg-stone-800 rounded-xl font-medium text-stone-300 text-xs">
+          Preferências
+        </button>
+        <button id="btn-lgpd-aceitar-todos" class="flex-1 md:flex-initial px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs shadow">
+          Aceitar Todos
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de Notificações -->
+  <div id="notificacao-toast" class="fixed top-16 right-4 z-50 bg-stone-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none border border-stone-700 flex items-center gap-2">
+    Notificação
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="src/js/app.js"></script>
+</body>
+</html>

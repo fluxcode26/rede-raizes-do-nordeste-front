@@ -1,0 +1,36 @@
+/* Estilos customizados e utilitários da Rede Raízes do Nordeste */
+
+@layer utilities {
+  /* Remove scrollbar mas mantém o scroll funcional */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Transições suaves para modais e gavetas */
+#gaveta-carrinho {
+  will-change: transform;
+}
+
+/* Efeito de foco acessível para navegação por teclado */
+button:focus-visible, 
+input:focus-visible, 
+select:focus-visible {
+  outline: 2px solid #b76d3c;
+  outline-offset: 2px;
+}
+
+/* Animação suave para stepper do pedido */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.03); }
+}
+
+.anim-pulse-subtle {
+  animation: pulseSubtle 2s infinite ease-in-out;
+}
+
